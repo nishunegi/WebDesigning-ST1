@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        h2 {
+            color: darkblue;
+        }
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        button {
+            margin: 10px 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        
+        #output {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Employee Details using arrays in javascript</h2>
+    <button onclick="displayEmployees()">Display Employees</button>
+    
+    <button onclick="filterEmployees()">
+        Employees with Salary > 50000
+    </button>
+
+    <button onclick="salaryStatistics()">
+        Salary Statistics
+    </button>
+
+    <div id="output"></div>
+
+    <script>
+        let employees = [
+            { id: 101, name: "emp1", salary: 45000 },
+            { id: 102, name: "emp2", salary: 60000 },
+            { id: 103, name: "emp3", salary: 75000 },
+            { id: 104, name: "emp4", salary: 50000 },
+            { id: 105, name: "emp5", salary: 40000 }
+        ];
+
+        function displayEmployees() {
+
+            let data = `
+                <h3>Employee Records</h3>
+
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Salary</th>
+                    </tr>
+            `;
+            employees.forEach(emp => {
+                data += `
+                    <tr>
+                        <td>${emp.id}</td>
+                        <td>${emp.name}</td>
+                        <td>${emp.salary}</td>
+                    </tr>
+                `;
+            });
+
+            data += `</table>`;
+
+            document.getElementById("output").innerHTML = data;
+        }
+
+        function filterEmployees() {
+
+            let filtered = employees.filter(emp => emp.salary > 50000);
+
+            let data = `
+                <h3>Employees with Salary Greater than 50000</h3>
+
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Salary</th>
+                    </tr>
+            `;
+
+            filtered.forEach(emp => {
+                data += `
+                    <tr>
+                        <td>${emp.id}</td>
+                        <td>${emp.name}</td>
+                        <td>${emp.salary}</td>
+                    </tr>
+                `;
+            });
+
+            data += `</table>`;
+
+            document.getElementById("output").innerHTML = data;
+        }
+
+        function salaryStatistics() {
+            let salaries = employees.map(emp => emp.salary);
+            let total = salaries.reduce((sum, sal) => sum + sal, 0);
+            let average = total / salaries.length;
+            let data = `
+                <h3>Salary Statistics</h3>
+
+                <p><b>Total Salary:</b> ${total}</p>
+
+                <p><b>Average Salary:</b> ${average}</p>
+            `;
+
+            document.getElementById("output").innerHTML = data;
+        }
+
+    </script>
+
+</body>
+</html>
